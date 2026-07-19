@@ -357,6 +357,12 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 960px) {
+  .hero-bg-video {
+    display: none;
+  }
+  .hero-bg-overlay {
+    display: none;
+  }
   .hero-inner {
     text-align: center;
     grid-template-columns: 1fr;
