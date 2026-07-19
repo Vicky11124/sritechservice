@@ -301,7 +301,7 @@
     color: var(--color-navy) !important;
   }
   .nav-links a.active {
-    color: #FFFFFF !important;
+    color: var(--color-primary) !important;
   }
   .nav-links a:not(.active):hover {
     color: var(--color-primary) !important;
