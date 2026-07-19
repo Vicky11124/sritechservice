@@ -381,7 +381,7 @@
 
 /* Make mobile header transparent at the top to blend with dark Hero background */
 @media (max-width: 960px) {
-  .navbar:not(.navbar-scrolled) {
+  .navbar-home:not(.navbar-scrolled) {
     background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -389,19 +389,19 @@
     box-shadow: none !important;
   }
 
-  .navbar:not(.navbar-scrolled) .brand-text {
+  .navbar-home:not(.navbar-scrolled) .brand-text {
     color: #FFFFFF !important;
   }
 
-  .navbar:not(.navbar-scrolled) .brand-text span {
+  .navbar-home:not(.navbar-scrolled) .brand-text span {
     color: rgba(255, 255, 255, 0.75) !important;
   }
 
-  .navbar:not(.navbar-scrolled) .hamburger {
+  .navbar-home:not(.navbar-scrolled) .hamburger {
     border-color: rgba(255, 255, 255, 0.35) !important;
   }
 
-  .navbar:not(.navbar-scrolled) .hamburger span {
+  .navbar-home:not(.navbar-scrolled) .hamburger span {
     background-color: #FFFFFF !important;
   }
 }

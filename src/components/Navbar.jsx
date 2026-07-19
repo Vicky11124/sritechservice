@@ -81,7 +81,7 @@ export default function Navbar() {
       {/* Scroll progress bar */}
       <div className="scroll-progress" style={{ width: `${scrollPct}%` }} />
 
-      <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
+      <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''} ${location.pathname === '/' ? 'navbar-home' : ''}`}>
         <div className="container navbar-inner">
           <Link to="/" className="brand">
             <img src={logoImg} alt="Sri Tech Service Logo" className="brand-logo" />
