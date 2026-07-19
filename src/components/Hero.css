@@ -357,11 +357,29 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 960px) {
+  .hero {
+    padding: 120px 0 60px;
+    min-height: auto;
+  }
   .hero-bg-video {
-    display: none;
+    display: block;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    object-fit: cover;
+    border-radius: 20px;
   }
   .hero-bg-overlay {
-    display: none;
+    display: block;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    border-radius: 20px;
+    background: linear-gradient(to bottom, rgba(6, 11, 38, 0.45) 0%, rgba(6, 11, 38, 0.8) 100%);
   }
   .hero-inner {
     text-align: center;

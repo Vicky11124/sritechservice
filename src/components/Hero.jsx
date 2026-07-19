@@ -119,35 +119,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-graphic reveal reveal-right is-visible">
-          <div className="video-card">
-            <div className="video-card-header">
-              <div className="video-status">
-                <span className="status-dot pulsing"></span>
-                <span className="status-text">LIVE DEMO</span>
-              </div>
-              <span className="video-label">SRI TECH</span>
-            </div>
-            <div className="video-viewport">
-              <video 
-                src={heroVideo} 
-                autoPlay 
-                muted 
-                loop 
-                playsInline 
-                preload="metadata"
-                className="hero-video" 
-              />
-              <div className="video-overlay-gradient"></div>
-            </div>
-            <div className="video-card-footer">
-              <div className="footer-tag">
-                <Icon name="video" /> <span>1080P FHD</span>
-              </div>
-              <span>AUTO PLAY</span>
-            </div>
-          </div>
-        </div>
+        {/* Empty right column to preserve grid layout and text paddings */}
+        <div className="hero-graphic" />
       </div>
 
       <a href="#about" className="scroll-cue" aria-label="Scroll down">
