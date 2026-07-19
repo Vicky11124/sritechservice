@@ -1,0 +1,530 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Concept: "Service Nameplate" — every card reads like an equipment tag /
+   spec plate off a copier: clipped corner, mono micro-label, thin accent
+   rule. Grounds the visual language in the subject (machines, service,
+   diagnostics) instead of generic SaaS-card styling.
+   ========================================================================== */
+:root {
+  /* === LIGHT THEME (Clean Midnight Blue & Electric Blue) === */
+  --color-primary: #0072FF;
+  /* Vibrant Electric Blue */
+  --color-primary-dark: #005ecf;
+  /* Darker Electric Blue */
+  --color-secondary: #6366F1;
+  /* Soft Indigo */
+  --color-navy: #060B26;
+  /* Deep Midnight Blue */
+  --color-navy-soft: #1e293b;
+  /* Slate 800 */
+  --color-accent: #0072FF;
+  /* Vibrant Electric Blue */
+  --color-gold: #3B82F6;
+  /* Sky Blue */
+  --color-highlight: #6366F1;
+  /* Soft Indigo */
+  --color-cta: #0072FF;
+  /* Electric Blue CTA */
+  --color-cta-dark: #005ecf;
+  --color-bg: #FAFAFB;
+  /* Crisp White background */
+  --color-bg-alt: #F1F5F9;
+  /* Soft Slate alternative */
+  --color-card: #FFFFFF;
+  --color-slate: #475569;
+  /* Slate text */
+  --color-slate-light: #64748B;
+  --color-line: #E2E8F0;
+  --color-hover: #F1F5F9;
+  --color-success: #10B981;
+
+  /* Type */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --radius: 18px;
+  --notch: 22px;
+  --shadow-sm: 0 4px 10px rgba(6, 11, 38, 0.06);
+  --shadow-md: 0 10px 30px rgba(6, 11, 38, 0.10);
+  --shadow-lg: 0 22px 56px rgba(6, 11, 38, 0.14);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark {
+  /* === DARK THEME (Deep Midnight Blue & Electric Blue) === */
+  --color-primary: #0072FF;
+  /* Vibrant Electric Blue */
+  --color-primary-dark: #005ecf;
+  --color-secondary: #3B82F6;
+  /* Sky Blue */
+  --color-navy: #FFFFFF;
+  /* Pure White headings */
+  --color-navy-soft: #E2E8F0;
+  /* Light gray */
+  --color-accent: #0072FF;
+  /* Vibrant Electric Blue */
+  --color-gold: #3B82F6;
+  /* Sky Blue */
+  --color-highlight: #6366F1;
+  /* Soft Indigo */
+  --color-cta: #FFFFFF;
+  /* Pure White background for primary CTA */
+  --color-cta-dark: #E2E8F0;
+  --color-bg: #060B26;
+  /* Deep Midnight Blue background */
+  --color-bg-alt: #0A1138;
+  /* Alternate Deep Midnight */
+  --color-card: #0D1746;
+  /* Midnight card background */
+  --color-slate: #94A3B8;
+  /* Muted Blue-Gray paragraph body */
+  --color-slate-light: #64748B;
+  /* Slate Blue */
+  --color-line: rgba(255, 255, 255, 0.1);
+  /* 10% opacity border */
+  --color-hover: rgba(0, 114, 255, 0.15);
+  --color-success: #10B981;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 36px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-slate);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Reduce gap before footer */
+main>section:last-of-type,
+.home-page>section:last-of-type,
+.section:last-of-type {
+  padding-bottom: 56px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: rgba(156, 112, 244, 0.12);
+  border: 1px solid rgba(156, 112, 244, 0.30);
+  padding: 6px 14px;
+  border-radius: 50px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.section-head {
+  max-width: 760px;
+  margin-bottom: 56px;
+}
+
+.section-head h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  margin-top: 14px;
+}
+
+.section-head p {
+  margin-top: 14px;
+  color: var(--color-slate);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.section-head.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: var(--color-primary);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Flanking lines */
+.section-head .eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--color-primary) !important;
+  opacity: 0.55;
+  border-radius: 0;
+  display: inline-block;
+}
+
+.section-head .eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--color-primary) !important;
+  opacity: 0.55;
+  border-radius: 0;
+  display: inline-block;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 28px;
+  border-radius: 50px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 50px;
+  box-shadow: 0 8px 20px rgba(156, 112, 244, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(156, 112, 244, 0.35);
+  background: var(--color-primary-dark);
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--color-gold);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 6px 16px rgba(156, 112, 244, 0.25);
+}
+
+.btn-accent {
+  background: var(--color-cta);
+  color: var(--color-bg);
+  border-radius: 50px;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 20px rgba(0, 114, 255, 0.2);
+}
+
+.btn-accent:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(0, 114, 255, 0.3);
+  background: var(--color-cta-dark);
+  color: var(--color-bg);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--color-line);
+  color: var(--color-navy);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 114, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Ripple */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: ripple-anim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-anim {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Nameplate card — the signature element */
+.nameplate {
+  position: relative;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 30px 26px 26px;
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+@keyframes nameplate-border-slide {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.nameplate::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-line) 0%, var(--color-accent) 50%, var(--color-line) 100%);
+  background-size: 200% auto;
+  animation: nameplate-border-slide 4s linear infinite;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.nameplate::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--notch);
+  height: var(--notch);
+  background: var(--color-bg-alt);
+  border-left: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.nameplate:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-line));
+}
+
+.nameplate-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-light);
+  text-transform: uppercase;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fade in on scroll — will-change managed by useReveal hook (added before animation, removed after) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+
+.reveal.reveal-left {
+  transform: translate3d(-30px, 15px, 0);
+}
+
+.reveal.reveal-right {
+  transform: translate3d(30px, 15px, 0);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Scrollbar accent */
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.icon-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: rgba(156, 112, 244, 0.12);
+  color: var(--color-primary);
+  margin-bottom: 18px;
+}
+
+.grain-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-primary) 14%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Ensure cards stand out in light mode on cream background */
+.nameplate,
+.testimonial-card,
+.product-card,
+.faq-item,
+.contact-form,
+.contact-info-card {
+  background-color: var(--color-card);
+}
+
+/* Gold highlight for eyebrow dot indicator */
+.eyebrow::before {
+  background: var(--color-gold);
+}
+
+/* Home-only: cream background bands for "What We Do", "What Our Customers Say"
+   and "Contact Us". Cards flip to white inside these bands so they stand out. */
+.home-page .section-services,
+.home-page #testimonials,
+.home-page #contact {
+  background: var(--color-bg-alt);
+}
+
+.home-page .section-services .service-card,
+.home-page #testimonials .testimonial-card,
+.home-page #contact .contact-form,
+.home-page #contact .contact-info-card {
+  background-color: var(--color-card);
+}
+
+/* Optimize flanked eyebrows on mobile to prevent wrapping */
+@media (max-width: 480px) {
+  .section-head .eyebrow::before,
+  .section-head .eyebrow::after {
+    width: 20px;
+  }
+  .section-head .eyebrow {
+    gap: 10px;
+  }
+}
+

@@ -1,0 +1,50 @@
+.home-section {
+  min-height: 100vh;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-image:
+    linear-gradient(180deg, rgba(255,107,0,0.1) 0%, rgba(255,255,255,0.92) 35%, rgba(255,255,255,1) 100%),
+    url('../assets/copier-hero-nobg.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  color: var(--color-navy);
+  text-align: left;
+}
+.home-section .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.home-section .home-section-inner {
+  width: 100%;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-direction:column;
+  gap:18px;
+  padding: 120px 40px 80px 40px;
+  max-width: none;
+}
+.home-section .eyebrow {
+  background: rgba(255,107,0,0.16);
+  color: var(--color-accent);
+  border: 1px solid rgba(255,107,0,0.28);
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+.home-section h1 { font-size: clamp(28px, 4vw, 48px); margin: 8px 0; color: var(--color-navy); font-weight: 700; }
+.home-tagline { color: var(--color-accent); font-weight: 700; font-size: 16px; margin: 6px 0 0; }
+.home-sub { color: rgba(51,65,85,0.75); max-width:720px; margin: 0; line-height: 1.6; }
+.home-actions { margin-top:18px; display:flex; gap:12px; justify-content:flex-start; flex-wrap:wrap; }
+.home-section .btn-accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.home-section .btn-accent:hover {
+  background: var(--color-hover);
+}
