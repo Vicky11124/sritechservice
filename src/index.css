@@ -99,6 +99,9 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+  scroll-padding-top: 110px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,12 +125,16 @@ body {
   color: var(--color-slate);
   -webkit-font-smoothing: antialiased;
   transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 #root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 main {
@@ -303,9 +310,14 @@ button {
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 14px 30px rgba(156, 112, 244, 0.35);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 26px rgba(156, 112, 244, 0.3);
   background: var(--color-primary-dark);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 10px rgba(156, 112, 244, 0.15);
 }
 
 .brand-mark {
@@ -330,10 +342,15 @@ button {
 }
 
 .btn-accent:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 14px 30px rgba(0, 114, 255, 0.3);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 26px rgba(0, 114, 255, 0.25);
   background: var(--color-cta-dark);
   color: var(--color-bg);
+}
+
+.btn-accent:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 10px rgba(0, 114, 255, 0.12);
 }
 
 .btn-outline {
@@ -347,6 +364,10 @@ button {
   transform: translateY(-2px);
 }
 
+.btn-outline:active {
+  transform: translateY(1px);
+}
+
 .btn-light {
   background: #fff;
   color: var(--color-primary);
@@ -356,6 +377,11 @@ button {
 .btn-light:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.btn-light:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
 }
 
 /* Ripple */
@@ -463,6 +489,16 @@ button {
   transform: translate3d(0, 0, 0);
 }
 
+/* Disable horizontal slide animations on mobile to prevent layout overflow */
+@media (max-width: 768px) {
+  .reveal.reveal-left,
+  .reveal.reveal-right,
+  .reveal.reveal-slide-left,
+  .reveal.reveal-slide-right {
+    transform: translate3d(0, 20px, 0) !important;
+  }
+}
+
 /* Scrollbar accent */
 ::selection {
   background: var(--color-primary);
@@ -526,5 +562,19 @@ button {
   .section-head .eyebrow {
     gap: 10px;
   }
+}
+
+/* Custom focus outlines for keyboard tab users */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
 }
 

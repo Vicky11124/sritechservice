@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import useReveal from '../hooks/useReveal'
 import Icon from './Icon.jsx'
+import './FAQ.css'
 
 const FAQS = [
   { q: 'Do you provide AMC (Annual Maintenance Contracts)?', a: 'Yes, we offer flexible AMC plans for photocopiers, printers and other office equipment, covering routine servicing, priority breakdown support and discounted spare parts.' },
@@ -29,11 +30,22 @@ export default function FAQ() {
               className={`faq-item ${open === i ? 'open' : ''}`}
               key={item.q}
             >
-              <button className="faq-question" onClick={() => setOpen(open === i ? -1 : i)}>
+              <button 
+                id={`faq-question-${i}`}
+                className="faq-question" 
+                onClick={() => setOpen(open === i ? -1 : i)}
+                aria-expanded={open === i}
+                aria-controls={`faq-answer-${i}`}
+              >
                 <span>{item.q}</span>
                 <Icon name="chevron-down" />
               </button>
-              <div className="faq-answer">
+              <div 
+                id={`faq-answer-${i}`}
+                className="faq-answer"
+                role="region"
+                aria-labelledby={`faq-question-${i}`}
+              >
                 <p>{item.a}</p>
               </div>
             </div>

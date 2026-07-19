@@ -17,17 +17,6 @@ const FaqPage = lazy(() => import('./pages/FaqPage.jsx'))
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
-import './components/Navbar.css'
-import './components/PageHero.css'
-import './components/Hero.css'
-import './components/About.css'
-import './components/Services.css'
-import './components/WhyChooseUs.css'
-import './components/Stats.css'
-import './components/Testimonials.css'
-import './components/FAQ.css'
-import './components/Contact.css'
-import './components/Footer.css'
 import './App.css'
 
 // Minimal route-transition loader

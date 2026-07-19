@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import useReveal from '../hooks/useReveal'
 import Icon from './Icon.jsx'
 import './Testimonials.css'
@@ -55,6 +56,7 @@ const GOOGLE_REVIEWS = [
 
 export default function Testimonials({ hideHeader = false }) {
   const ref = useReveal()
+  const [expanded, setExpanded] = useState(false)
 
   return (
     <section id="testimonials" className="section section-alt" ref={ref}>
@@ -100,7 +102,7 @@ export default function Testimonials({ hideHeader = false }) {
           </div>
 
           {/* Grid of Reviews */}
-          <div className="google-reviews-grid">
+          <div className={`google-reviews-grid ${expanded ? 'expanded' : ''}`}>
             {GOOGLE_REVIEWS.map((review, idx) => {
               const avatarClass = `avatar-${review.initial.toLowerCase()}`
               return (
@@ -134,6 +136,19 @@ export default function Testimonials({ hideHeader = false }) {
                 </div>
               )
             })}
+          </div>
+
+          <div className="see-more-reviews-wrapper">
+            <button 
+              onClick={() => setExpanded((prev) => !prev)} 
+              className="btn btn-outline see-more-reviews-btn"
+            >
+              {expanded ? (
+                <>See Less Reviews <Icon name="chevron-up" /></>
+              ) : (
+                <>See More Reviews <Icon name="chevron-down" /></>
+              )}
+            </button>
           </div>
         </div>
       </div>

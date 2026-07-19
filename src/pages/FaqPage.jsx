@@ -1,10 +1,14 @@
 import { useEffect } from 'react'
+import { updateSEO } from '../utils/seo.js'
 import FAQ from '../components/FAQ.jsx'
 import Icon from '../components/Icon.jsx'
 
 export default function FaqPage() {
   useEffect(() => {
-    document.title = 'Sri Tech Service | FAQ'
+    updateSEO(
+      'Sri Tech Service | Frequently Asked Questions',
+      'Find answers to common questions about our photocopier rentals, printer repairs, CCTV setups, networking diagnostics, and AMC support options in Chennai.'
+    )
   }, [])
   return (
     <>

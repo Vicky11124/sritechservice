@@ -30,6 +30,7 @@ export default function About() {
       <div className="container">
         <div className="section-head center reveal" style={{ marginBottom: '24px' }}>
           <span className="eyebrow">About Our Company</span>
+          <h2>Reliable Office Equipment &amp; Automation Since 2010</h2>
         </div>
 
         <div className="about-grid reveal reveal-left" style={{ marginTop: '40px' }}>
@@ -72,9 +73,12 @@ export default function About() {
               <span>{SLIDESHOW_IMAGES[activeSlide].label}</span>
               <div className="about-slide-indicators">
                 {SLIDESHOW_IMAGES.map((_, idx) => (
-                  <div
+                  <button
                     key={idx}
                     className={`about-slide-dot ${idx === activeSlide ? 'active' : ''}`}
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    aria-current={idx === activeSlide ? 'true' : 'false'}
                   />
                 ))}
               </div>

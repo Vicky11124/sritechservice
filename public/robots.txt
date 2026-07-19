@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /dist/
 
+Host: https://www.sritechservice.com
 Sitemap: https://www.sritechservice.com/sitemap.xml

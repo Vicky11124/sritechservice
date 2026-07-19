@@ -1,11 +1,15 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { updateSEO } from '../utils/seo.js'
 import Icon from '../components/Icon.jsx'
 import './NotFoundPage.css'
 
 export default function NotFoundPage() {
   useEffect(() => {
-    document.title = 'Sri Tech Service | Page Not Found'
+    updateSEO(
+      'Sri Tech Service | Page Not Found',
+      'The page you requested could not be found. Return to Sri Tech Service home page for copier rental, CCTV setup, and IT services.'
+    )
   }, [])
 
   return (

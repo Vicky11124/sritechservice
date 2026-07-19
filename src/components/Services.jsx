@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal'
 import Icon from './Icon.jsx'
+import './Services.css'
 
 const SERVICES = [
   { slug: 'photocopier-sales-service', icon: 'fa-copy', title: 'Photocopier Sales & Service', desc: 'Professional sales, leasing, and quick maintenance/repair services for all major brands of photocopiers.' },
@@ -21,6 +22,7 @@ export default function Services() {
       <div className="container">
         <div className="section-head center reveal" style={{ marginBottom: '24px' }}>
           <span className="eyebrow">Services</span>
+          <h2>Professional Office Automation &amp; IT Solutions</h2>
         </div>
 
         <div className="services-grid">

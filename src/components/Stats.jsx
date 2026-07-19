@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import './Stats.css'
 
 const STATS = [
   { value: 29, suffix: '+', label: 'Years Experience' },

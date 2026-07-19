@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { updateSEO } from '../utils/seo.js'
 import PageHero from '../components/PageHero.jsx'
 import Services from '../components/Services.jsx'
 import Icon from '../components/Icon.jsx'
@@ -8,7 +9,10 @@ import { HERO_SLIDES } from '../assets/images'
 
 export default function ServicesPage() {
   useEffect(() => {
-    document.title = 'Sri Tech Service | Our Services'
+    updateSEO(
+      'Sri Tech Service | Our Services',
+      'Explore our comprehensive range of office technology services in Chennai. We offer photocopier repairs, printer sales, CCTV setup, networking, biometric scanners, and AMC services.'
+    )
   }, [])
 
   return (

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import logoImg from '../assets/logo.webp'
 import Icon from './Icon.jsx'
+import './Footer.css'
 
 const QUICK_LINKS = [
   { label: 'Home', to: '/' },
@@ -21,7 +22,7 @@ const SERVICE_LINKS = [
 const SOCIALS = [
   { icon: 'facebook-f', label: 'Facebook' },
   { icon: 'instagram', label: 'Instagram' },
-  { icon: 'linkedin-in', label: 'LinkedIn' },
+  { icon: 'x-twitter', label: 'Twitter' },
   { icon: 'youtube', label: 'YouTube' },
 ]
 

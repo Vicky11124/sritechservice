@@ -300,6 +300,10 @@ html.dark .page-hero::after {
   height: 6px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.4);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
   transition: all 0.3s ease;
 }
 

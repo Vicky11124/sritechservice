@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { updateSEO } from '../utils/seo.js'
 import Hero from '../components/Hero.jsx'
 import Services from '../components/Services.jsx'
 import WhyChooseUs from '../components/WhyChooseUs.jsx'
@@ -7,7 +8,10 @@ import Contact from '../components/Contact.jsx'
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = 'Sri Tech Service | Professional IT & Office Automation'
+    updateSEO(
+      'Sri Tech Service | Professional IT & Office Automation',
+      'Trusted office automation & IT solutions in Chennai. Certified sales and service for photocopiers, printers, CCTV, networking, biometrics, lamination machines, and computer repairs.'
+    )
   }, [])
 
   return (

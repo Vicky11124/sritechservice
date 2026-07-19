@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Icon from './Icon.jsx'
+import './PageHero.css'
 
 export default function PageHero({ icon, eyebrow, title, subtitle, bgImage, bgSlideshow, slideshowImages, breadcrumb }) {
   const [activeSlide, setActiveSlide] = useState(0)
@@ -96,9 +97,12 @@ export default function PageHero({ icon, eyebrow, title, subtitle, bgImage, bgSl
                 <span>{slideshowImages[activeSlide].label}</span>
                 <div className="about-slide-indicators">
                   {slideshowImages.map((_, idx) => (
-                    <div
+                    <button
                       key={idx}
                       className={`about-slide-dot ${idx === activeSlide ? 'active' : ''}`}
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      aria-current={idx === activeSlide ? 'true' : 'false'}
                     />
                   ))}
                 </div>

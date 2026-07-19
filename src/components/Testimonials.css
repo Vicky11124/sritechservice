@@ -116,12 +116,13 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  height: 100%;
   transition: all 0.25s var(--ease);
 }
 
 .google-review-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
   border-color: var(--color-primary);
 }
 
@@ -212,6 +213,7 @@
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--color-slate);
+  flex: 1;
 }
 
 /* Responsiveness */
@@ -241,5 +243,34 @@
   }
   .google-reviews-grid {
     grid-template-columns: 1fr;
+  }
+  
+  /* Hide reviews from the 2nd one onwards by default on mobile unless expanded is active */
+  .google-reviews-grid:not(.expanded) .google-review-card:nth-child(n+2) {
+    display: none;
+  }
+}
+
+/* See More Reviews Button (Hidden on desktop, shown only on mobile) */
+.see-more-reviews-wrapper {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .see-more-reviews-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  .see-more-reviews-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 14.5px;
+    font-weight: 600;
   }
 }

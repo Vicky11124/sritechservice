@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import logoImg from '../assets/logo.webp'
 import Icon from './Icon.jsx'
+import './Navbar.css'
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -29,11 +30,31 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrollPct, setScrollPct] = useState(0)
   const location = useLocation()
+  const [servicesOpen, setServicesOpen] = useState(location.pathname.startsWith('/services'))
 
   // Close menu on route change
   useEffect(() => {
     setMenuOpen(false)
   }, [location.pathname])
+
+  // Synchronize dropdown state with current route
+  useEffect(() => {
+    setServicesOpen(location.pathname.startsWith('/services'))
+  }, [location.pathname])
+
+  // Handle clicking outside of dropdown to close it
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (!e.target.closest('.nav-item-dropdown')) {
+        // Only auto-close on desktop, on mobile sidebar keep it open if route matches
+        if (window.innerWidth > 960) {
+          setServicesOpen(false)
+        }
+      }
+    }
+    document.addEventListener('click', handleOutsideClick)
+    return () => document.removeEventListener('click', handleOutsideClick)
+  }, [])
 
   useEffect(() => {
     const onScroll = () => {
@@ -48,6 +69,12 @@ export default function Navbar() {
   }, [])
 
   const handleLinkClick = () => setMenuOpen(false)
+
+  const handleServicesClick = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setServicesOpen(!servicesOpen)
+  }
 
   return (
     <>
@@ -71,11 +98,18 @@ export default function Navbar() {
                     <NavLink
                       to={l.to}
                       className={({ isActive }) => isActive ? 'active dropdown-toggle' : 'dropdown-toggle'}
-                      onClick={handleLinkClick}
+                      onClick={handleServicesClick}
                     >
-                      {l.label} <Icon name="chevron-down" className="dropdown-arrow" />
+                      {l.label} <Icon name="chevron-down" className={`dropdown-arrow ${servicesOpen ? 'rotated' : ''}`} />
                     </NavLink>
-                    <div className="dropdown-menu">
+                    <div className={`dropdown-menu ${servicesOpen ? 'show' : ''}`}>
+                      <Link
+                        to="/services"
+                        className="dropdown-item dropdown-overview-link"
+                        onClick={handleLinkClick}
+                      >
+                        All Services
+                      </Link>
                       {SERVICES_LIST.map((srv) => (
                         <Link
                           key={srv.slug}

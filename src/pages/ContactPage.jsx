@@ -1,9 +1,13 @@
 import { useEffect } from 'react'
+import { updateSEO } from '../utils/seo.js'
 import Contact from '../components/Contact.jsx'
 
 export default function ContactPage() {
   useEffect(() => {
-    document.title = 'Sri Tech Service | Contact Us'
+    updateSEO(
+      'Sri Tech Service | Contact Us',
+      'Get a free quote or book an office equipment service visit in Chennai. Reach our service specialists via form, phone, email, or WhatsApp.'
+    )
   }, [])
   return (
     <>

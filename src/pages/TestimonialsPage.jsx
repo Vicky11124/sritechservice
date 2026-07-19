@@ -1,10 +1,14 @@
 import { useEffect } from 'react'
+import { updateSEO } from '../utils/seo.js'
 import Testimonials from '../components/Testimonials.jsx'
 import Icon from '../components/Icon.jsx'
 
 export default function TestimonialsPage() {
   useEffect(() => {
-    document.title = 'Sri Tech Service | Testimonials'
+    updateSEO(
+      'Sri Tech Service | Customer Testimonials',
+      'Read reviews and testimonials from corporate clients, copy shops, schools, and local businesses in Chennai who rely on Sri Tech Service.'
+    )
   }, [])
   return (
     <>

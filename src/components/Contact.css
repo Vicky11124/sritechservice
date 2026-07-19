@@ -21,6 +21,7 @@
 .field label { font-size: 13px; font-weight: 600; color: var(--color-slate); }
 
 .field input, .field select, .field textarea {
+  width: 100%;
   font-family: var(--font-body);
   font-size: 14.5px;
   padding: 12px 14px;
@@ -102,4 +103,19 @@
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
+  .contact-form {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-info-card ul li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 0;
+  }
+  .contact-info-card ul li strong {
+    align-self: flex-start;
+  }
 }

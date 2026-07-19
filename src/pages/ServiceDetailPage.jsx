@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
+import { updateSEO } from '../utils/seo.js'
 import PageHero from '../components/PageHero.jsx'
 import Icon from '../components/Icon.jsx'
 import './ServiceDetailPage.css'
@@ -221,13 +222,19 @@ export default function ServiceDetailPage() {
   const [status, setStatus] = useState(null) // 'success', 'error'
   const [submitting, setSubmitting] = useState(false)
 
-  // Scroll to top and set document title on slug/service change
+  // Scroll to top and set document title and SEO tags on slug/service change
   useEffect(() => {
     window.scrollTo(0, 0)
     if (service) {
-      document.title = `Sri Tech Service | ${service.title}`
+      updateSEO(
+        `Sri Tech Service | ${service.title}`,
+        `${service.tagline}. ${service.desc.slice(0, 150)}...`
+      )
     } else {
-      document.title = 'Sri Tech Service | Service Not Found'
+      updateSEO(
+        'Sri Tech Service | Service Not Found',
+        'The requested service page does not exist on Sri Tech Service.'
+      )
     }
   }, [slug, service])
 

@@ -11,6 +11,7 @@ const iconMap = {
   'linkedin-in': Fa6.FaLinkedinIn,
   'whatsapp': Fa6.FaWhatsapp,
   'youtube': Fa6.FaYoutube,
+  'x-twitter': Fa6.FaXTwitter,
 
   // Solid Icons
   'arrow-right': Fa6.FaArrowRight,
@@ -27,6 +28,7 @@ const iconMap = {
   'chevron-down': Fa6.FaChevronDown,
   'chevron-left': Fa6.FaChevronLeft,
   'chevron-right': Fa6.FaChevronRight,
+  'chevron-up': Fa6.FaChevronUp,
   'circle-check': Fa6.FaCircleCheck,
   'circle-notch': Fa6.FaCircleNotch,
   'circle-phone': Fa6.FaPhoneVolume, // FaPhoneVolume or FaPhone

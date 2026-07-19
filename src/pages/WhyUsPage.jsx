@@ -1,9 +1,13 @@
 import { useEffect } from 'react'
+import { updateSEO } from '../utils/seo.js'
 import WhyChooseUs from '../components/WhyChooseUs.jsx'
 
 export default function WhyUsPage() {
   useEffect(() => {
-    document.title = 'Sri Tech Service | Why Choose Us'
+    updateSEO(
+      'Sri Tech Service | Why Choose Us',
+      'Discover why businesses in Chennai trust Sri Tech Service for their office equipment maintenance, photocopier rental/leasing, and IT systems infrastructure support.'
+    )
   }, [])
   return (
     <>
